@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
 PASSWORD_STORE_DIR=~/.password-store
-pass work/Status.im/Vault-token
+INFRA_REPO_FOLDER=$(basename $PWD)
+pass "work/Status.im/Vault/tokens/${INFRA_REPO_FOLDER#infra-}"
