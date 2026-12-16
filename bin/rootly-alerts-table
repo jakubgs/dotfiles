@@ -53,7 +53,7 @@ function rootly-format-table {
     awk -F '\t' '{ printf "%-7s %-29s %-8s %-12s %-13s %-8s %s\n", $1, $2, $3, $4, $5, $6, $7; fflush() }'
 }
 
-local count=${1:-100}
+local count=${1:-200}
 local page_size=100
 local pages=$(( (count + page_size - 1) / page_size ))
 local headers=$(echo -e "${bold}ID\tCreated\tGroups\tResponders\tStatus\tUrgency\tSummary${reset}")
