@@ -87,7 +87,7 @@ export FZF_DEFAULT_COMMAND='ag -g ""'
 export FZF_CTRL_T_COMMAND="${FZF_DEFAULT_COMMAND}"
 export FZF_DEFAULT_OPTS="--extended-exact --height=100% --layout=default"
 export SOPS_GPG_KEYSERVER="https://keys.openpgp.org"
-export RESTIC_REPOSITORY="sftp:u288137@u288137.your-storagebox.de:/home/$(hostname)"
+export RESTIC_REPOSITORY="sftp:u288137@u288137.your-storagebox.de:/home/${HOST%%.*}"
 export RESTIC_PASSWORD_FILE='/home/jakubgs/.usb_backup_pass'
 export AGE_IDENTITIES="${HOME}/.ssh/age-yubikey.txt"
 export PASSWORD_STORE_DIR="$HOME/work/infra-pass"
