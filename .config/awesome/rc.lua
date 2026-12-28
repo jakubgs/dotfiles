@@ -4,7 +4,7 @@
 -- {{{ Standard awesome libraries
 local gears = require("gears")
 local awful = require("awful")
-awful.rules = require("awful.rules")
+local ruled = require("ruled")
 require("awful.autofocus")
 -- Widget and layout library
 local wibox = require("wibox")
@@ -19,9 +19,9 @@ local pprint = require('pprint')
 -- Check if awesome encountered an error during startup and fell back to
 -- another config (This code will only ever execute for the fallback config)
 if awesome.startup_errors then
-    naughty.notify({ preset = naughty.config.presets.critical,
-                     title = "Oops, there were errors during startup!",
-                     text = awesome.startup_errors })
+    naughty.notification({ preset = naughty.config.presets.critical,
+                           title = "Oops, there were errors during startup!",
+                           message = awesome.startup_errors })
 end
 
 -- Handle runtime errors after startup
@@ -32,9 +32,9 @@ do
         if in_error then return end
         in_error = true
 
-        naughty.notify({ preset = naughty.config.presets.critical,
-                         title = "Oops, an error happened!",
-                         text = tostring(err) })
+        naughty.notification({ preset = naughty.config.presets.critical,
+                               title = "Oops, an error happened!",
+                               message = tostring(err) })
         in_error = false
     end)
 end
@@ -111,44 +111,18 @@ tags = { ":admin:", ":edit:", ":web:", ":comm:", ":music:", ":fs:", ":net:", ":g
 
 -- }}}
 -- {{{ Menu
--- Create a laucher widget and a main menu
-mysystemmenu = {
-    { "edit rc.lua",    term('nvim') .. awful.util.getdir("config") .. "/rc.lua" },
-    { "---------------",     nil },
-    { "autostart",  term(homedir .. "/bin/autostart", 'autostart', ' -g 40x11 -hold') },
-    { "restart",    awesome.restart },
-    { "quit",       awesome.quit },
-    { "lock",       "somewm-client lock" },
-    { "shutdown",   "bin/zenity-wrapper Shutdown    \"sudo poweroff\"" },
-    { "reboot",     "bin/zenity-wrapper Reboot      \"sudo reboot\"" },
-    { "boot to win","bin/zenity-wrapper \"Boot into Windows\" \"~/bin/windows\"" }
-}
-
-myofficemenu = {
-    { "libreoffice", "libreoffice" },
-    { "------------", nil },
-    { "writer",     "libreoffice --writer" },
-    { "calc",       "libreoffice --calc" },
-    { "draw",       "libreoffice --draw" },
-    { "impress",    "libreoffice --impress" },
-    { "math",       "libreoffice --math" }
-}
 
 mymainmenu = awful.menu({ items = {
-    { "system",        mysystemmenu, beautiful.awesome_icon },
-    { "systools",      mystoolsmenu, beautiful.awesome_icon },
-    { "office",        myofficemenu, beautiful.awesome_icon },
-    { "-------------", nil },
-    { "browser",       browser },
-    { "rutorrent",     "dwb" },
-    { "-------------", nil },
-    { "file manager",  fmanager },
-    { "terminal",      terminal },
-    { "htop",          term('htop') },
-    { "remmina",       "remmina" },
-    { "pidgin",        "pidgin" },
-}
-})
+    { "terminal",     terminal },
+    { "browser",      browser },
+    { "file manager", fmanager },
+    { "------------", nil },
+    { "edit rc.lua",  term('nvim') .. " " .. gears.filesystem.get_xdg_config_home() .. "somewm/rc.lua" },
+    { "------------", nil },
+    { "restart",      awesome.restart },
+    { "quit",         awesome.quit },
+    { "lock",         awful.spawn("lock") },
+}})
 
 mylauncher = awful.widget.launcher({
     image = awesome.load_image(beautiful.awesome_icon),
@@ -160,18 +134,18 @@ mylauncher = awful.widget.launcher({
 -- Create a textclock widget
 mytextclock = wibox.widget.textclock(" %Y/%m/%d %H:%M:%S |", 1 )
 
---- Create battery widget
-local bat_widget = nil
-local battery_widget = require("battery-widget")
-bat_widget = battery_widget {
+-- Create battery widget. Polling keeps acpid optional.
+local battery_widget = require("battery-widget.battery-widget")
+local bat_widget = battery_widget {
     battery_prefix = " Bat: ", ac_prefix = " AC: ",
     percent_colors = {{25, "red"}, {50, "orange"}, {999, "#afd700"}},
     tooltip_text = "${state}${time_est}",
     widget_font = "Inconsolata 14",
+    listen = false,
 }
 
 -- Create a wibox for each screen and add it
-local taglist_buttons = awful.util.table.join(
+local taglist_buttons = gears.table.join(
                     awful.button({ }, 1, function(t) t:view_only() end),
                     awful.button({ modkey }, 1, function(t)
                                               if client.focus then
@@ -188,7 +162,7 @@ local taglist_buttons = awful.util.table.join(
                     awful.button({ }, 5, function(t) awful.tag.viewnext(t.screen) end)
                 )
 
-local tasklist_buttons = awful.util.table.join(
+local tasklist_buttons = gears.table.join(
                      awful.button({ }, 1, function (c)
                                               -- Without this, the following
                                               -- :isvisible() makes no sense
@@ -219,7 +193,7 @@ awful.screen.connect_for_each_screen(function(s)
     -- Create an imagebox widget which will contains an icon indicating which layout we're using.
     -- We need one layoutbox per screen.
     s.mylayoutbox = awful.widget.layoutbox(s)
-    s.mylayoutbox:buttons(awful.util.table.join(
+    s.mylayoutbox:buttons(gears.table.join(
                            awful.button({ }, 1, function () awful.layout.inc( 1) end),
                            awful.button({ }, 3, function () awful.layout.inc(-1) end),
                            awful.button({ }, 4, function () awful.layout.inc( 1) end),
@@ -255,7 +229,7 @@ end)
 
 -- }}}
 -- {{{ Mouse bindings
-root.buttons(awful.util.table.join(
+root.buttons(gears.table.join(
     awful.button({ }, 2, function () awful.spawn(fmanager) end),
     awful.button({ }, 3, function () mymainmenu:toggle() end),
     awful.button({ }, 4, awful.tag.viewprev),
@@ -263,7 +237,7 @@ root.buttons(awful.util.table.join(
 ))
 -- }}}
 -- {{{ Key bindings
-globalkeys = awful.util.table.join(
+globalkeys = gears.table.join(
 awful.key({ modkey,           }, "Escape",    awful.tag.history.restore),
 awful.key({ modkey,           }, "`",         awful.tag.history.restore),
 awful.key({ modkey, "Shift"   }, "Tab",       function () focusby(-1)  end),
@@ -293,8 +267,8 @@ awful.key({ modkey, "Control" }, "r",         awesome.restart),
 awful.key({ modkey, "Control" }, "q",         awesome.quit),
 awful.key({ modkey, "Control" }, "h",         function () awful.tag.incncol( 1)         end),
 awful.key({ modkey, "Control" }, "l",         function () awful.tag.incncol(-1)         end),
-awful.key({ modkey,           }, "space",     function () awful.layout.inc(awful.layout.layouts, 1) end),
-awful.key({ modkey, "Shift"   }, "space",     function () awful.layout.inc(awful.layout.layouts, -1) end),
+awful.key({ modkey,           }, "space",     function () awful.layout.inc(1) end),
+awful.key({ modkey, "Shift"   }, "space",     function () awful.layout.inc(-1) end),
 -- Poker II Fn keys
 awful.key({ "Mod4",           }, "Tab",       function () awful.tag.viewnext(mouse.screen) end),
 awful.key({ "Mod4", "Shift"   }, "Tab",       function () awful.tag.viewprev(mouse.screen) end),
@@ -304,8 +278,8 @@ awful.key({ modkey,           }, "R",         function () mypromptbox[mouse.scre
 awful.key({ modkey,           }, "c",         function () awful.spawn("clipmenu") end),
 awful.key({ modkey            }, "o",         function () local s = awful.screenshot({ interactive = true }); s:refresh() end),
 -- rofi is X11 unless using rofi-wayland or another Wayland launcher.
-awful.key({ modkey            }, "r",         function () awful.spawn("rofi -show combi") end),
-awful.key({ modkey            }, "Return",    function () awful.spawn("rofi -show combi") end),
+awful.key({ modkey            }, "r",         function () awful.spawn(rofi) end),
+awful.key({ modkey            }, "Return",    function () awful.spawn(rofi) end),
 awful.key({ modkey            }, "t", function ()
         awful.prompt.run({ prompt = "killall: " },
         awful.screen.focused().mypromptbox.widget,
@@ -359,7 +333,7 @@ clientkeys = gears.table.join(
 -- Be careful: we use keycodes to make it works on any keyboard layout.
 -- This should map on the top row of your keyboard, usually 1 to 9.
 for i = 1, 9 do
-    globalkeys = awful.util.table.join(globalkeys,
+    globalkeys = gears.table.join(globalkeys,
         -- View tag only.
         awful.key({ modkey }, "#" .. i + 9,
                   function ()
@@ -405,7 +379,7 @@ for i = 1, 9 do
     )
 end
 
-clientbuttons = awful.util.table.join(
+clientbuttons = gears.table.join(
     awful.button({ }, 1, function (c) client.focus = c; c:raise() end),
     awful.button({ modkey }, 1, awful.mouse.client.move),
     awful.button({ modkey }, 3, awful.mouse.client.resize))
@@ -415,7 +389,8 @@ clientbuttons = awful.util.table.join(
 root.keys(globalkeys)
 -- }}}
 -- {{{ Rules
-awful.rules.rules = {
+ruled.client.connect_signal("request::rules", function()
+ruled.client.append_rules({
     -- All clients will match this rule.
     { rule = { },
         properties = {
@@ -427,7 +402,8 @@ awful.rules.rules = {
             keys = clientkeys,
             buttons = clientbuttons,
             screen = awful.screen.preferred,
-            placement = awful.placement.no_overlap+awful.placement.no_offscreen
+            placement = awful.placement.no_overlap+awful.placement.no_offscreen,
+            size_hints_honor = false,
         }
     },
 
@@ -490,31 +466,15 @@ awful.rules.rules = {
         properties = { screen = 1, tag = ":net:" } },
     { rule_any = { class = { "Steam", "csgo_linux64", "hearthstone.exe" } },
         properties = { screen = 1, tag = ":game:" } },
-}
+})
+end)
 -- }}}
 -- {{{ Signals
-
--- Signal function to execute when a new client appears.
-client.connect_signal("manage", function (c)
-    -- Set the windows at the slave,
-    -- i.e. put it at the end of others instead of setting it master.
-    -- if not awesome.startup then awful.client.setslave(c) end
-
-    -- remove gaps -- IMPORTANT!!
-    c.size_hints_honor = false
-
-    if awesome.startup and
-      not c.size_hints.user_position
-      and not c.size_hints.program_position then
-        -- Prevent clients from being unreachable after screen count changes.
-        awful.placement.no_offscreen(c)
-    end
-end)
 
 -- Add a titlebar if titlebars_enabled is set to true in the rules.
 client.connect_signal("request::titlebars", function(c)
     -- buttons for the titlebar
-    local buttons = awful.util.table.join(
+    local buttons = gears.table.join(
         awful.button({ }, 1, function()
             client.focus = c
             c:raise()
@@ -582,7 +542,7 @@ function run_or_raise(cmd, rule)
 
     for i = 0, #clients - 1 do
         local c = clients[(start + i - 1) % #clients + 1]
-        if awful.rules.match(c, rule) then
+        if ruled.client.match(c, rule) then
             if c.jump_to then
                 c:jump_to()
             elseif awful.client.jumpto then

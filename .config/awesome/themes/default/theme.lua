@@ -24,7 +24,7 @@ theme.fg_focus      = "#ffffff"
 theme.fg_urgent     = "#ffffff"
 theme.fg_minimize   = "#ffffff"
 
-theme.border_width  = "1"
+theme.border_width  = 1
 theme.border_normal = "#525252"
 theme.border_focus  = "#4d9cf6"
 theme.border_marked = "#000000"
@@ -49,8 +49,8 @@ theme.tasklist_floating_icon = theme_path .. "/tasklist/floatingw.png"
 -- menu_[bg|fg]_[normal|focus]
 -- menu_[border_color|border_width]
 theme.menu_submenu_icon = theme_path .. "/submenu.png"
-theme.menu_height = "15"
-theme.menu_width  = "100"
+theme.menu_height = 15
+theme.menu_width  = 100
 
 -- You can add as many variables as
 -- you wish and access them by using
@@ -90,7 +90,7 @@ theme.layout_fairv = theme_path .. "/layouts/fairvw.png"
 theme.layout_floating  = theme_path .. "/layouts/floatingw.png"
 theme.layout_magnifier = theme_path .. "/layouts/magnifierw.png"
 theme.layout_max = theme_path .. "/layouts/maxw.png"
-theme.layout_fullscreen = theme_path .. "/layouts/ullscreenw.png"
+theme.layout_fullscreen = theme_path .. "/layouts/fullscreenw.png"
 theme.layout_tilebottom = theme_path .. "/layouts/tilebottomw.png"
 theme.layout_tileleft   = theme_path .. "/layouts/tileleftw.png"
 theme.layout_tile =     theme_path .. "/layouts/tilew.png"

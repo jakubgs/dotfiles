@@ -47,15 +47,6 @@ done
 # Find location of dotfiles repo
 REPO_ROOT=$(realpath $(dirname $(readlink -f "$0"))/..)
 
-# Load submodules
-if [[ -d "${REPO_ROOT}/.git" ]] then
-    cd "${REPO_ROOT}"
-    git submodule update --init --recursive
-    cd - > /dev/null
-else
-    echo -e "${YLW}${BLD}WARNING: Not git repo, no submodules.${RST}"
-fi
-
 # Find files to symlink
 CONFIG_FILES="bin .zsh.conf.d "
 CONFIG_FILES+=$(
