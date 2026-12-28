@@ -65,7 +65,9 @@ beautiful.init(homedir .. "/.config/somewm/themes/default/theme.lua")
 -- This is used later as the default terminal and editor to run.
 browser = "brave"
 fmanager = "thunar"
-terminal = "footclient"
+terminal = "foot-auto"
+-- systemd-cat used to preserve logs of apps started
+rofi = "systemd-cat -- rofi -show combi"
 
 function term(command, name, args)
     args = args or ''
