@@ -14,6 +14,9 @@ local beautiful = require("beautiful")
 local naughty = require('naughty')
 -- Debugging
 local pprint = require('pprint')
+-- DBus
+local Gio = require("lgi").Gio
+local bus = Gio.bus_get_sync(Gio.BusType.SESSION)
 
 -- {{{ Error handling
 -- Check if awesome encountered an error during startup and fell back to
@@ -51,6 +54,18 @@ local function client_menu_toggle_fn()
             instance = awful.menu.clients({ theme = { width = 250 } })
         end
     end
+end
+
+-- Helper for making DBus calls
+local function dbus_call(destination, path, interface, method, parameters)
+    local msg = Gio.DBusMessage.new_method_call(
+        destination, path, interface, method
+    )
+    if parameters then
+        msg:set_body(parameters)
+    end
+    msg:set_flags(Gio.DBusMessageFlags.NO_REPLY_EXPECTED)
+    return bus:send_message(msg, Gio.DBusSendMessageFlags.NONE)
 end
 -- }}}
 -- {{{ Variable definitions
@@ -276,7 +291,7 @@ awful.key({ "Mod4", "Shift"   }, "Tab",       function () awful.tag.viewprev(mou
 awful.key({ modkey,           }, "R",         function () mypromptbox[mouse.screen]:run() end),
 -- clipmenu depends on X11 clipboard plumbing; use a Wayland-native clipboard menu.
 awful.key({ modkey,           }, "c",         function () awful.spawn("clipmenu") end),
-awful.key({ modkey            }, "o",         function () local s = awful.screenshot({ interactive = true }); s:refresh() end),
+awful.key({ modkey,           }, "o",         function () dbus_call("org.flameshot.Flameshot", "/", "org.flameshot.Flameshot", "captureScreen") end),
 -- rofi is X11 unless using rofi-wayland or another Wayland launcher.
 awful.key({ modkey            }, "r",         function () awful.spawn(rofi) end),
 awful.key({ modkey            }, "Return",    function () awful.spawn(rofi) end),
