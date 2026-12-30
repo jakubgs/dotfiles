@@ -71,9 +71,8 @@ echo -n "$KEY" | wl-copy --sensitive
 if [[ -n "$LOGIN" ]]; then
     echo -n "$LOGIN" | wl-copy --paste-once --primary
 else
-    echo -n "$KEY" | wl-copy --paste-once --primary
+    echo -n "$KEY" | wl-copy --paste-once --primary --sensitive
 fi
-clipctl enable
 
 if [[ $ANOTIFY ]]; then
     echo -e "${RESULTS}\n${REST}" | anotify -p
