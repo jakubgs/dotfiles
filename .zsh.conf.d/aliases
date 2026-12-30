@@ -30,7 +30,7 @@ alias qapt='sudo apt --quiet'
 alias qupdate='sudo apt update && sudo apt upgrade'
 alias restart='sudo rc-config restart '
 alias rsync='rsync --partial --progress'
-alias spot="fzf | tr '\n' '\0' | xargs -0 realpath | tee >(xclip -i -selection clipboard) >(xclip -i)"
+alias spot="fzf --print0 | xargs -0 -r realpath | tee >(wl-copy) >(wl-copy --primary)"
 alias ssh-unsafe='ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
 alias tt="tree -CdL 2"
 alias uctl='systemctl --user'
@@ -41,9 +41,9 @@ alias opencode='nono run --allow-cwd --workdir "$PWD" --profile opencode-local -
 alias oc='opencode'
 
 # Copying
-alias copy='xclip -selection primary'
-alias clip='xclip -selection clipboard'
-alias paste='xclip -selection clipboard -o'
+alias copy='wl-copy --primary'
+alias clip='wl-copy'
+alias paste='wl-paste --no-newline'
 
 # wake up caspair
 alias wakecaspair='wakeonlan d8:cb:8a:31:9d:5e'

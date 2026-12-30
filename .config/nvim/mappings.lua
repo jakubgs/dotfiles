@@ -49,7 +49,7 @@ map("n", "<C-k>", "<C-w>k")
 map("n", "<C-l>", "<C-w>l")
 
 -- copy to clipboard with ctrl+c in visual mode
-map("x", "<C-c>", [["*y:call system('xclip -i -selection clipboard', @*)<CR>]])
+map("x", "<C-c>", [["*y:call system('wl-copy', @*)<CR>]])
 
 map("n", "<leader>p", function() _G.CopyPath(false) end)
 map("n", "<leader>P", function() _G.CopyPath(true) end)
