@@ -16,12 +16,16 @@
     "read": [],
     "deny": [
       "/home/jakubgs",
+      "/nix/store",
+      "/nix",
+      "/sys",
       "/cifs",
       "/mnt",
       "/nfs",
       "/var",
       "/run",
-      "/tmp"
+      "/tmp",
+      "/etc"
     ]
   }
 }
