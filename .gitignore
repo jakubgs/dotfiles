@@ -14,5 +14,6 @@ tags
 .config/nvim/autoload/plug.vim
 .config/ranger/history
 .config/opencode/package-lock.json
+.config/opencode/service.json
 .config/nono/packages/
 .config/nono/profile-drafts/
