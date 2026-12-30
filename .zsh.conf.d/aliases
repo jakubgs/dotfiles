@@ -46,9 +46,10 @@ alias clip='wl-copy'
 alias paste='wl-paste --no-newline'
 
 # wake up caspair
-alias wakecaspair='wakeonlan d8:cb:8a:31:9d:5e'
-alias wakemelchior='wakeonlan 00:1b:21:06:f1:cc'
-alias wakelilim='wakeonlan 8c:16:45:3c:7d:15'
+alias wake-caspair='wakeonlan d8:cb:8a:31:9d:5e'
+alias wake-melchior='wakeonlan 00:1b:21:06:f1:cc'
+alias wake-lilim='wakeonlan 8c:16:45:3c:7d:15'
+alias wake-arael='wakeonlan 82:03:c1:5d:30:2b'
 
 # CapsLock hell escape
 alias CAPSLOCKOFF='xkbset nullify lock'
